@@ -1,0 +1,45 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10 30px;
+}
+
+.background-img {
+    position: absolute;
+    z-index: -1;
+    width: 1200px;
+    height: auto;
+    overflow: hidden;
+    background-size: cover;
+}
+
+.nav {
+    z-index: 1;
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    background: red;
+    border-radius: 0 0 8px 8px;
+}
+
+.nav-item {
+   
+}
+
+.nav-link {
+     text-decoration: none;
+     padding: 0 8px;
+}
+
+.card-group-element {
+    border: 1px solid black;
+}
