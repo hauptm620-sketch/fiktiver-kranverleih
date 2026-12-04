@@ -1,45 +1,65 @@
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-
 body {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 10 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10 30px;
 }
 
 .background-img {
-    position: absolute;
-    z-index: -1;
-    width: 1200px;
-    height: auto;
-    overflow: hidden;
-    background-size: cover;
+  position: absolute;
+  z-index: -1;
+  width: 1200px;
+  height: auto;
+  overflow: hidden;
+  background-size: cover;
 }
 
 .nav {
-    z-index: 1;
-    height: 50px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 20px;
-    background: red;
-    border-radius: 0 0 8px 8px;
+  z-index: 1;
+  height: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  background: red;
+  border-radius: 0 0 8px 8px;
+  position: sticky;
+  top: 0;
 }
 
-.nav-item {
-   
-}
 
 .nav-link {
-     text-decoration: none;
-     padding: 0 8px;
+  text-decoration: none;
+  padding: 0 8px;
 }
 
 .card-group-element {
-    border: 1px solid black;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.card-group-element-item {
+  border: 1px solid black;
+  align-items: center;
+  padding: 0.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background-color: #ffffff83;
+  backdrop-filter: blur(3px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
 }
