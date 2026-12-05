@@ -7,17 +7,35 @@
 body {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 10 30px;
+  font-family: var(--font);
 }
 
-.background-img {
-  position: absolute;
-  z-index: -1;
-  width: 1200px;
-  height: auto;
-  overflow: hidden;
+.page-background {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%); /* Zentriert das Bild exakt in der Mitte */
+  width: 100%;
+  max-width: 1200px; /* Begrenzt das Bild auf deine Seitenbreite */
+  height: 100vh; /* Füllt die gesamte Bildschirmhöhe */
+  z-index: -1; /* Legt das Bild hinter alle Texte und Karten */
+  background-image: url("img/background-crane.jpg");
   background-size: cover;
+  background-position: center;
+
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
+
+:root {
+  --nav-bg: rgb(224, 141, 32);
+  --font: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  --nav-border: rgb(228, 228, 43);
+  --card-border: rgb(226, 232, 240);
+  --card-bg: rgba(255, 255, 255, 0.514);
+  --card-shadow: rgba(0, 0, 0, 0.486);
+}
+
 
 .nav {
   z-index: 1;
@@ -26,12 +44,11 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 0 20px;
-  background: red;
-  border-radius: 0 0 8px 8px;
+  background: var(--nav-bg);
+  border-bottom: 2px solid var(--nav-border);
   position: sticky;
   top: 0;
 }
-
 
 .nav-link {
   text-decoration: none;
@@ -46,15 +63,13 @@ body {
 }
 
 .card-group-element-item {
-  border: 1px solid black;
   align-items: center;
   padding: 0.5rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--card-border);
   border-radius: 8px;
-  background-color: #ffffff83;
+  background-color: var(--card-bg);
   backdrop-filter: blur(3px);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  overflow: hidden;
+  box-shadow: 0 2px 4px var(--card-shadow);
 }
 
 .card-img {
@@ -62,4 +77,37 @@ body {
   height: 100%;
   object-fit: cover;
   border-radius: 8px;
+}
+
+.introduction {
+  border: 2px solid rgb(248, 3, 3);
+  height: 200px;
+  margin: 100px 0 0;
+}
+
+.greeting-container {
+  position: relative;
+  height: 650px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.greeting {
+  background-color: var(--card-bg);
+  backdrop-filter: blur(4px); /* Passend zu deinen Karten unten */
+  box-shadow: 0 2px 4px var(--card-shadow);
+  min-height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 30px;
+  border-radius: 8px;
+  position: sticky;
+  top: 70px;
+}
+
+.greeting h1 {
+  margin: 0;
+  text-align: center;
 }
