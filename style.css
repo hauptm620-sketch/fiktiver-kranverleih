@@ -5,9 +5,10 @@
 }
 
 body {
-  max-width: 1200px;
-  margin: 0 auto;
+  /*max-width: 1200px;*/
+  /*margin: 0 auto;*/
   font-family: var(--font);
+  line-height: 1.7rem;
 }
 
 .page-background {
@@ -16,7 +17,7 @@ body {
   left: 50%;
   transform: translateX(-50%); /* Zentriert das Bild exakt in der Mitte */
   width: 100%;
-  max-width: 1200px; /* Begrenzt das Bild auf deine Seitenbreite */
+  /*max-width: 1200px; /* Begrenzt das Bild auf deine Seitenbreite */
   height: 100vh; /* Füllt die gesamte Bildschirmhöhe */
   z-index: -1; /* Legt das Bild hinter alle Texte und Karten */
   background-image: url("img/background-crane.jpg");
@@ -28,6 +29,7 @@ body {
 }
 
 :root {
+  --nav-text-color: rgb(31, 47, 66);
   --nav-bg: rgb(224, 141, 32);
   --font: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
   --nav-border: rgb(228, 228, 43);
@@ -36,6 +38,18 @@ body {
   --card-shadow: rgba(0, 0, 0, 0.486);
 }
 
+
+.brand {
+  background-color: var(--card-bg);
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 700;
+  border: 2px solid var(--card-border);
+}
 
 .nav {
   z-index: 1;
@@ -52,7 +66,16 @@ body {
 
 .nav-link {
   text-decoration: none;
-  padding: 0 8px;
+  padding: 8px;
+  margin: 0 6px;
+  color: var( --nav-text-color);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  background: var(--card-bg);
+  border-radius: 8px;
 }
 
 .card-group-element {
@@ -80,14 +103,13 @@ body {
 }
 
 .introduction {
-  border: 2px solid rgb(248, 3, 3);
   height: 200px;
-  margin: 100px 0 0;
+  margin: 50px 0 0;
+ background-color: var(--card-bg);
 }
 
 .greeting-container {
-  position: relative;
-  height: 650px;
+  height: 350px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -97,17 +119,40 @@ body {
   background-color: var(--card-bg);
   backdrop-filter: blur(4px); /* Passend zu deinen Karten unten */
   box-shadow: 0 2px 4px var(--card-shadow);
-  min-height: 100px;
+  height: 100px;
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 0 30px;
   border-radius: 8px;
-  position: sticky;
-  top: 70px;
+  
 }
 
 .greeting h1 {
   margin: 0;
   text-align: center;
+}
+
+.introduction-header {
+  display: flex;
+  justify-content: center;
+  margin: 8px 30px;
+}
+
+.introduction-paragraph {
+  margin: 6px 30px;
+}
+
+.introduction-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button {
+  padding: 10px 24px;
+  margin: 0 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
 }
