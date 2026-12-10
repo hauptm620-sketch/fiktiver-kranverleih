@@ -52,7 +52,7 @@ body {
 
 .nav {
   z-index: 1;
-  height: 50px;
+  height: 80px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -81,7 +81,7 @@ body {
 
 
 .greeting-container {
-  height: 350px;
+  height: 250px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -200,4 +200,60 @@ button:hover {
 .card-content p{
   display: flex;
   justify-content: flex-start;
+}
+
+.montage img {
+  width: 250px;
+  height: 100px;
+  object-fit: cover;
+} 
+
+.introduction-section {
+  min-height: 450px;
+  margin: 50px 20px;
+  padding: 30px;
+  background-color: var(--card-bg);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 4px var(--card-shadow);
+  border-radius: 8px;
+}
+
+
+.location-card-service {
+   min-height: 200px;
+  margin: 100px 20px;
+  padding: 30px;
+  background-color: var(--card-bg);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 4px var(--card-shadow);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 30px;
+  gap: 1.5rem;
+ 
+}
+
+.location-card h2 {
+  margin: 16px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.location-card p {
+  margin-bottom: 16px;
+  padding: 16px;
+  
+}
+
+.location-card-item {
+margin: 0 auto;
+width: 400px;
+}
+
+.location-card-item img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  padding: 0 16px;
 }
