@@ -30,7 +30,7 @@ body {
 
 :root {
   --nav-text-color: rgb(31, 47, 66);
-  --nav-bg: rgb(224, 141, 32);
+  --nav-bg: #e08d20;
   --font: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
   --nav-border: rgb(228, 228, 43);
   --card-border: rgb(226, 232, 240);
@@ -79,9 +79,8 @@ body {
 }
 
 
-
 .greeting-container {
-  height: 250px;
+  margin: 150px 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -91,7 +90,7 @@ body {
   background-color: var(--card-bg);
   backdrop-filter: blur(4px); /* Passend zu deinen Karten unten */
   box-shadow: 0 2px 4px var(--card-shadow);
-  height: 100px;
+  height: 60px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -148,11 +147,14 @@ button {
 
 button:hover {
   box-shadow: 0 2px 4px var(--card-shadow);
+  transform: scale(1.1);
+ 
 }
+
 
 .location-card {
   min-height: 200px;
-  margin: 100px 20px;
+  margin: 20px;
   padding: 30px;
   background-color: var(--card-bg);
   backdrop-filter: blur(4px);
@@ -163,7 +165,7 @@ button:hover {
 
 .card-group-element {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1.5rem;
   padding: 1.5rem;
 }
@@ -191,16 +193,22 @@ button:hover {
   margin: 20px 0;
 }
 
+.card-content {
+  margin: 0;
+  padding: 0;
+}
+
 .card-content h3 {
   display: flex;
   justify-content: center;
-  margin: 10px 0;
+  margin: 6px 0;
 }
 
-.card-content p{
+.card-content p {
   display: flex;
   justify-content: flex-start;
 }
+
 
 .montage img {
   width: 250px;
@@ -240,10 +248,8 @@ button:hover {
   justify-content: center;
 }
 
-.location-card p {
-  margin-bottom: 16px;
-  padding: 16px;
-  
+.location-card-item p {
+  margin: 16px 0;
 }
 
 .location-card-item {
@@ -255,5 +261,25 @@ width: 400px;
   width: 100%;
   object-fit: cover;
   border-radius: 8px;
-  padding: 0 16px;
+  margin: 50px 0;
+}
+
+.footer-waves img {
+ display: block;
+ pointer-events: none;
+}
+
+.footer-item {
+  width: 100%;
+  height: 50px;
+  background: var(--nav-bg);
+}
+
+.footer-item p {
+  text-align: center;
+}
+
+.social-media {
+  position: relative;
+  z-index: 10;
 }
