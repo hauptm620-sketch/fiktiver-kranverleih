@@ -78,7 +78,6 @@ body {
   border-radius: 8px;
 }
 
-
 .greeting-container {
   margin: 150px 0;
   display: flex;
@@ -141,16 +140,14 @@ button {
   font-size: 16px;
   font-weight: 600;
   border-radius: 8px;
-  border:none;
+  border: none;
   transition: all 0.3s ease;
 }
 
 button:hover {
   box-shadow: 0 2px 4px var(--card-shadow);
   transform: scale(1.1);
- 
 }
-
 
 .location-card {
   min-height: 200px;
@@ -161,7 +158,6 @@ button:hover {
   box-shadow: 0 2px 4px var(--card-shadow);
   border-radius: 8px;
 }
-
 
 .card-group-element {
   display: grid;
@@ -209,12 +205,11 @@ button:hover {
   justify-content: flex-start;
 }
 
-
 .montage img {
   width: 250px;
   height: 100px;
   object-fit: cover;
-} 
+}
 
 .introduction-section {
   min-height: 450px;
@@ -226,11 +221,10 @@ button:hover {
   border-radius: 8px;
 }
 
-
 .location-card-service {
-   min-height: 200px;
-  margin: 100px 20px;
-  padding: 30px;
+  min-height: 200px;
+  margin: 80px 20px;
+  padding: 30px 0;
   background-color: var(--card-bg);
   backdrop-filter: blur(4px);
   box-shadow: 0 2px 4px var(--card-shadow);
@@ -239,7 +233,6 @@ button:hover {
   grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
   gap: 30px;
   gap: 1.5rem;
- 
 }
 
 .location-card h2 {
@@ -253,8 +246,8 @@ button:hover {
 }
 
 .location-card-item {
-margin: 0 auto;
-width: 400px;
+  margin: 0 auto;
+  width: 400px;
 }
 
 .location-card-item img {
@@ -263,23 +256,62 @@ width: 400px;
   border-radius: 8px;
   margin: 50px 0;
 }
-
-.footer-waves img {
+/*.footer-waves img {
  display: block;
  pointer-events: none;
+ z-index: -1;
+ width: 100%;
+}*/
+
+.footer-waves {
+  position: relative;
+  display: flex;
+  justify-content: center; /* horizontal zentriert */
+  align-items: center; /* vertikal zentriert */
+  flex-wrap: wrap; /* bricht auf schmalen Bildschirmen sauber um */
+  gap: 32px; /* Abstand zwischen Social-Media und Copyright */
+  min-height: 260px; /* Mindesthöhe, damit die Welle gut sichtbar ist */
+  padding: 24px 16px;
+  overflow: hidden;
 }
 
-.footer-item {
+.footer-waves .wave {
+  position: absolute;
+  top: 0;      /* ← Verhindert, dass Flexbox das Bild nach unten/oben verschiebt */
+  left: 0;     /* ← Verankert das Bild sauber am linken Rand */
   width: 100%;
-  height: 50px;
-  background: var(--nav-bg);
+  height: 100%;
+  object-fit: cover; /* ← Sorgt für saubere Skalierung ohne Verzerrung */
+  object-position: top; /* ← Garantiert, dass die obere Wellenkante NIE abgeschnitten wird */
+  z-index: 0;
+  pointer-events: none;
 }
 
-.footer-item p {
-  text-align: center;
+.social-media,
+.footer-item {
+  position: relative;
+  z-index: 1;
 }
 
 .social-media {
-  position: relative;
-  z-index: 10;
+  display: flex;
+  gap: 16px;
+}
+
+.social-media a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: black;
+}
+
+.footer-content {
+  position: absolute;
+  background: var(--nav-bg);
+  display: flex;
+  align-items: center; /* vertikal mittig */
+  flex-wrap: wrap; /* bricht auf schmalen Handys um */
+  gap: 16px;
+  flex-direction: column;
 }
