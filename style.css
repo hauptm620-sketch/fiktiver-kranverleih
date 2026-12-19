@@ -78,6 +78,38 @@ body {
   border-radius: 8px;
 }
 
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 21px;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  /*-webkit-tap-highlight-color: transparent;*/
+  text-decoration: none;
+}
+
+.burger span {
+  width: 100%;
+  height: 3px;
+  background-color: #333; /* Farbe der Striche */
+  border-radius: 3px;
+  transition: all 0.3s ease; /* Sorgt für flüssige Animation */
+}
+
+/* --- 3. Animation zum "X", wenn aktiv --- */
+.burger.active span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.burger.active span:nth-child(2) {
+  opacity: 0; /* Mittlerer Strich verschwindet */
+}
+.burger.active span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
 .greeting-container {
   margin: 150px 0;
   display: flex;
@@ -222,9 +254,8 @@ button:hover {
 }
 
 .location-card-service {
-  min-height: 200px;
   margin: 80px 20px;
-  padding: 30px 0;
+  padding-inline: 20px;
   background-color: var(--card-bg);
   backdrop-filter: blur(4px);
   box-shadow: 0 2px 4px var(--card-shadow);
@@ -232,7 +263,6 @@ button:hover {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
   gap: 30px;
-  gap: 1.5rem;
 }
 
 .location-card h2 {
@@ -242,7 +272,9 @@ button:hover {
 }
 
 .location-card-item p {
-  margin: 16px 0;
+  margin: 20px;
+  display: flex;
+  justify-content: center;
 }
 
 .location-card-item {
@@ -250,24 +282,57 @@ button:hover {
   width: 400px;
 }
 
-.location-card-item img {
-  width: 100%;
-  object-fit: cover;
-  border-radius: 8px;
-  margin: 50px 0;
+.location-card-item h2 {
+  display: flex;
+  justify-content: center;
 }
-/*.footer-waves img {
- display: block;
- pointer-events: none;
- z-index: -1;
- width: 100%;
-}*/
+
+.location-card-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 50px 20;
+  padding: 20px;
+}
+
+.location-card-items {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.location-card-items p {
+  display: flex;
+  justify-content: center;
+  margin: 20px;
+}
+
+.introductions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 20px;
+ min-height: 200px;
+  margin: 50px 20px;
+  padding: 30px;
+  background-color: var(--card-bg);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 4px var(--card-shadow);
+  border-radius: 8px;
+}
+
+.introduction-1 {
+  padding: 16px;
+}
+
+.introduction-2 {
+  padding: 16px;
+}
 
 .footer-waves {
   position: relative;
   display: flex;
   justify-content: center; /* horizontal zentriert */
-  align-items: center; /* vertikal zentriert */
+  align-items: flex-end; /* vertikal zentriert */
   flex-wrap: wrap; /* bricht auf schmalen Bildschirmen sauber um */
   gap: 32px; /* Abstand zwischen Social-Media und Copyright */
   min-height: 260px; /* Mindesthöhe, damit die Welle gut sichtbar ist */
@@ -277,14 +342,24 @@ button:hover {
 
 .footer-waves .wave {
   position: absolute;
-  top: 0;      /* ← Verhindert, dass Flexbox das Bild nach unten/oben verschiebt */
-  left: 0;     /* ← Verankert das Bild sauber am linken Rand */
+  top: 0; /* ← Verhindert, dass Flexbox das Bild nach unten/oben verschiebt */
+  left: 0; /* ← Verankert das Bild sauber am linken Rand */
   width: 100%;
   height: 100%;
   object-fit: cover; /* ← Sorgt für saubere Skalierung ohne Verzerrung */
   object-position: top; /* ← Garantiert, dass die obere Wellenkante NIE abgeschnitten wird */
   z-index: 0;
   pointer-events: none;
+}
+
+.footer-content {
+  position: absolute;
+  background: var(--nav-bg);
+  display: flex;
+  align-items: center; /* vertikal mittig */
+  flex-wrap: wrap; /* bricht auf schmalen Handys um */
+  gap: 16px;
+  flex-direction: column;
 }
 
 .social-media,
@@ -306,12 +381,58 @@ button:hover {
   color: black;
 }
 
-.footer-content {
-  position: absolute;
-  background: var(--nav-bg);
-  display: flex;
-  align-items: center; /* vertikal mittig */
-  flex-wrap: wrap; /* bricht auf schmalen Handys um */
-  gap: 16px;
-  flex-direction: column;
+@media screen and (max-width: 768px) {
+  body {
+    font-size: 12px;
+  }
+
+  .burger {
+    display: flex; /* Burger auf kleinen Bildschirmen anzeigen */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .burger:focus,
+  .burger:active {
+    background-color: transparent;
+    outline: none;
+    box-shadow: none;
+  }
+
+  .nav-item {
+    display: flex;
+    flex-direction: column; /* Untereinander statt nebeneinander */
+    position: absolute;
+    top: 100%; /* Direkt unter dem Header platzieren */
+    left: 0;
+    width: 100%;
+    background: rgba(131, 129, 129, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 20px 0;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 0 0 16px 16px;
+
+    /* 2. Der unsichtbare Startzustand (leicht nach oben versetzt) */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-150px);
+
+    /* 3. Hier stellst du die Geschwindigkeit & Weichheit ein */
+    transition:
+      opacity 0.5s ease,
+      transform 0.4s ease,
+      visibility 0.2s;
+  }
+
+  /* Wenn JavaScript die Klasse "active" setzt, zeigen wir das Menü */
+  .nav-item.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0); /* Gleitet an die normale Position */
+  }
+
+  .social-media {
+    font-size: 12px;
+    gap: 3px;
+  }
 }
